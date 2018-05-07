@@ -14,9 +14,9 @@ CircleCI also runs a Docker environment. The core containers are the web/app ser
 
 As a client to GitHub and Pantheon, your `git` and `terminus` commands running on CircleCI must be authenticated by GitHub and Pantheon. You authorize CircleCI to access your GitHub repo when you log in via OAuth the first time. After that, CircleCI is able to listening to commits and checkout code.
 
-`terminus` is the CLI tool that can perform all the functions in Pantheon web UI. A machine token must be generated on Pantheon and configured on CircleCI, where the token and associated email address is securely set in "Build Settings -> Environment Variables" for PortlandOR in CircleCI settings page.
+`terminus` is the CLI tool that can perform all the functions in Pantheon web UI. A **machine token **must be generated on Pantheon and configured on CircleCI, where the token and associated email address is securely set in "Build Settings -> Environment Variables" for PortlandOR in CircleCI settings page.
 
-To push to the Git repo on Pantheon, CircleCI needs a SSH private key whose public key is configured in your Pantheon account. This private key is set in "Permissions -> SSH Permissions".
+To push to the Git repo on Pantheon, CircleCI needs a **SSH private key** whose public key is configured in your Pantheon account. This private key is set in "Permissions -> SSH Permissions".
 
 These secrets are obfuscated in the UI once provisioned. But please note anyone in your GitHub organization can delete or update them in project settings.
 
