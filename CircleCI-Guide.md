@@ -8,6 +8,16 @@ CircleCI takes the code, runs Composer to install dependencies, import DB and us
 
 ![CircleCI overview](/eGovPDX/portlandor/raw/document/assets/images/circleci-overview.png)
 
+## Security
+
+CircleCI authenticate GitHub and BitBucket accounts via OAuth. After the initial login process, CircleCI starts listening to commits and is able to checkout code.
+
+To debug the container on CircleCI, you can choose the option "run tests with SSH" which will provide you a IP:port combo to SSH into. You need the same private key that you use to push commits to GitHub.
+
+To run Terminus commands on Pantheon, CircleCI must have a machine token. The token and associated email address is securely set in "Build Settings -> Environment Variables" for PortlandOR in CircleCI settings page.
+
+To push to Pantheon via Git, CircleCI needs a private key whose public key is trusted by your Pantheon account. This private key is set in "Permissions -> SSH Permissions".
+
 ## Workflow
 
 Once you log into CircleCI with your GitHub account, CircleCI listens to changes in your GitHub projects via Webhooks. On PortlandOR, when a Pull Request is created, CircleCI checks out the latest code from the feature branch and pull database and files from the TEST environment at Pantheon to create a test environment in CircleCI. Behat tests are run in this test environment. If tests pass, CircleCI deploys the code to the Multidev environment on Pantheon.
