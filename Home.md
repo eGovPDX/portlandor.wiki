@@ -1,3 +1,3 @@
 Welcome to the portlandor wiki!
 
-CircleCI Guide
+[CircleCI Guide](/eGovPDX/portlandor/wiki/CircleCI-Guide)
