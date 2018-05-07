@@ -10,7 +10,7 @@ CircleCI takes the code, runs Composer to install dependencies, import DB and us
 
 ## Security
 
-CircleCI authenticate GitHub and BitBucket accounts via OAuth. After the initial login process, CircleCI starts listening to commits and is able to checkout code.
+CircleCI authenticate GitHub and BitBucket accounts via OAuth. After the initial login process, CircleCI starts listening to commits and is able to checkout code. Anyone in your GitHub organization can view and update project settings.
 
 To debug the container on CircleCI, you can choose the option "run tests with SSH" which will provide you a IP:port combo to SSH into. You need the same private key that you use to push commits to GitHub.
 
