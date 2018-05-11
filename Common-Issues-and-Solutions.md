@@ -10,7 +10,7 @@
 
 **Solution**: Add an entry `127.0.0.1  portlandor.lndo.site` in your hosts file. [More info here](https://github.com/lando/lando/blob/5e1a50a7dc0f9ccb0cd7dbec2cf68013719d154d/docs/config/proxy.md#working-offline-or-using-custom-domains)
 
-## Rebuild fails composer.json permission error ##
+## Rebuild fails with composer.json permission error ##
 
 **Issue**: Get an error during `lando rebuild`. Or the `drush not found` error when trying to run `lando drush`.
 ```
