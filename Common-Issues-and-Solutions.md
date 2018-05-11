@@ -1,3 +1,9 @@
+## (_Windows Only_) Docker cannot access disk after password change ##
+
+**Issue**: After your windows password is changed, Docker cannot access any files. In the worst case, Docker may repeatedly try to access the disk with the old password and cause your account to be locked due to too many failed login attempt.
+
+**Solution**: In Docker settings, go to "Shared Drives". Click on "Reset Credentials" to put in the new password.
+
 ## Cannot reach portlandor.lndo.site ##
 
 **Issue**: After `lando rebuild` or `lando start`, the URL for `http://portlandor.lndo.site` remains red, which means the address cannot be reached. This can happen when your PC is offline or the domain name cannot be resolved. 
