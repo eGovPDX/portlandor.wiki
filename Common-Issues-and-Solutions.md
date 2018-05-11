@@ -1,6 +1,6 @@
 ## (_Windows Only_) Docker cannot access disk after password change ##
 
-**Issue**: After your windows password is changed, Docker cannot access any files. In the worst case, Docker may repeatedly try to access the disk with the old password and cause your account to be locked due to too many failed login attempt.
+**Issue**: After your Windows password is changed, Docker cannot access any files. In the worst case, Docker may repeatedly try to access the disk with the old password and cause your account to be locked due to too many failed login attempt.
 
 **Solution**: In Docker settings, go to "Shared Drives". Click on "Reset Credentials" to put in the new password.
 
