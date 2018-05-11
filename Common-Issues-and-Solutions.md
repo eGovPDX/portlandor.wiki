@@ -18,4 +18,4 @@
   file_put_contents(./composer.json): failed to open stream: Permission denied 
 ```
 
-**Solution**: Run `lando start` after the failed `lando rebuild`. This appears to be a bug introduced since lando v40. See [the open bug here](https://github.com/lando/lando/issues/936). There is a workaround at the bottom of that page: add a line in your `.lando.yml` to set permissions on that folder and run `lando rebuild` again.
+**Solution**: Run `lando start` after the failed `lando rebuild` seems to fix this problem. This appears to be a bug introduced since lando v40. See [the open bug here](https://github.com/lando/lando/issues/936). There is a workaround at the bottom of that page: add a line in your `.lando.yml` to set permissions on that folder and run `lando rebuild` again.
