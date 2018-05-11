@@ -1,0 +1,15 @@
+## Cannot reach portlandor.lndo.site ##
+
+**Issue**: After `lando rebuild` or `lando start`, the URL for `http://portlandor.lndo.site` remains red, which means the address cannot be reached. This can happen when your PC is offline or the domain name cannot be resolved. 
+
+**Solution**: Add an entry `127.0.0.1  portlandor.lndo.site` in your hosts file. [More info here](https://github.com/lando/lando/blob/5e1a50a7dc0f9ccb0cd7dbec2cf68013719d154d/docs/config/proxy.md#working-offline-or-using-custom-domains)
+
+## Rebuild fails composer.json permission error ##
+
+**Issue**: Get an error during `lando rebuild`. Or the `drush not found` error when trying to run `lando drush`.
+```
+[ErrorException]                                                              
+  file_put_contents(./composer.json): failed to open stream: Permission denied 
+```
+
+**Solution**: Run `lando start` after the failed `lando rebuild`. This appears to be a bug introduced since lando v40. [Another workaround](https://github.com/lando/lando/issues/936) is to add a line in your `.lando.yml` to set permission on that folder.
