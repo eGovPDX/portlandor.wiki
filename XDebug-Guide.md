@@ -19,7 +19,7 @@ services:
       conf: xdebug.ini
 ```
 3. Only rebuild the app server in your Lando environment: `lando rebuild -s appserver -y`
-4. Get your environment ready:
+4. (Optionally) Get your environment ready:
 ```
 lando composer install
 lando db-import DB_FILE_HERE
