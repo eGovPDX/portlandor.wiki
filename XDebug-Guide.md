@@ -3,7 +3,7 @@ XDebug allows you to debug PHP inside your IDE. In PortlandOR, the IDE is Visual
 ## Prepare Lando environment ## 
 
 1. Create a file `xdebug.ini` under your app root folder (`portlandor`). Copy the following lines and save the file:
-```
+```ini
 xdebug.remote_host = 10.0.75.1
 xdebug.idekey = vscode-xdebug
 xdebug.remote_enable=1
@@ -11,7 +11,7 @@ xdebug.remote_port=9000
 xdebug.remote_autostart=1
 ``` 
 2. In `.lando.yml`, add two lines to include the `xdebug.ini` file created in Step 1. Here is the end result.
-```
+```yaml
 services:
   appserver:
     xdebug: true
@@ -20,7 +20,7 @@ services:
 ```
 3. Only rebuild the app server in your Lando environment: `lando rebuild -s appserver -y`
 4. (Optionally) Get your environment ready:
-```
+```shell
 lando composer install
 lando db-import DB_FILE_HERE
 lando drush cim -y
@@ -29,7 +29,7 @@ lando drush cim -y
 ## Prepare Visual Studio Code ## 
 1. Install the extension "PHP Debug".
 2. Follow menu "Debug -> Open Configurations" to open the launch.json file. In the `Listen for XDebug` section, add "pathMappings" to map `/app/` (the source code folder in Lando app server) to your local APP root folder. "log" is optional. When it's set to true, you can see the debug logs for XDebug in VS Code.
-```
+```json
         {
             "name": "Listen for XDebug",
             "type": "php",
