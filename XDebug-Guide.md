@@ -44,3 +44,5 @@ lando drush cim -y
 3. Follow menu "Debug -> Start Debugging" or press `F5`, the XDebug server will start listening for incoming connections.
 4. Click at the start of a line in `index.php` to set a breakpoint.
 5. Load any page on your Lando site and see execution stops at the breakpoint.
+
+In one occasion, the breakpoint was not hit until VS Code is updated to the latest (v1.23.1 at the time of writing). If your breakpoint is not hit, try to update VS Code.
