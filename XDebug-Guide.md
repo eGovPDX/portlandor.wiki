@@ -31,7 +31,7 @@ services:
             "port": 9000,
             "log": true,
             "pathMappings": {
-                "/app/": "c:/work/lando/portlandor/",
+                "/app/": "${workspaceFolder}",
             }
         }
 ```
