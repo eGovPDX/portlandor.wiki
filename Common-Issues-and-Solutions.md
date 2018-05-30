@@ -33,4 +33,5 @@ The website encountered an unexpected error. Please try again later.
 ## Lando rebuild takes too long ##
 
 **Issue**: When running `lando rebuild -y`, it rebuilds every service.
+
 **Solution**: Most of the time, you only need to rebuild the app server and leave the other 7 services alone. Run `lando rebuild -s appserver`.
