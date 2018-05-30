@@ -19,3 +19,12 @@
 ```
 
 **Solution**: Run `lando start` after the failed `lando rebuild` seems to fix this problem. This appears to be a bug introduced since lando v40. See [the open bug here](https://github.com/lando/lando/issues/936). There is a workaround at the bottom of that page: add a line in your `.lando.yml` to set permissions on that folder and run `lando rebuild` again.
+
+## The site won't come up ##
+
+**Issue**: After updating your local repo, the site won't come up. You may see a white screen or a generic error message.
+```
+The website encountered an unexpected error. Please try again later.
+```
+
+**Solution**: Run `lando drush ws` to display the latest error logs. it can help pinpoint where the error is.
