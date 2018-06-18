@@ -72,6 +72,7 @@ This will reference a document that has been uploaded as a Drupal entity. In gen
 ## Columns equal
 Equal means equal width and height with a gutter between each column by default.
   * options:
+    * normal
     * card deck (smaller gutter with borders added to columns)
     * card group (no gutter with borders added to columns)
     * background (?)
