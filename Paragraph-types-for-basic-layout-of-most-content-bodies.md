@@ -16,8 +16,8 @@
     * Remove formating link (handy for dealing with MS Word cruft on copy and paste)
 ## Image
   * options:
-    * Full width (of display area)
-    * Wide width (breaks out of content area to full width of page container)
+    * Default width (width of content area)
+    * Full width (breaks out of content area to full width of page container)
     * Align center (width of container or image with nothing on either side)
     * Align left (aligns to the left with wrap of text container directly below it)
     * Align right (aligns to the right with wrap of text container directly below it)
@@ -30,8 +30,8 @@
      * link (?)
 ## Video
   * options:
-    * Full width (of display area)
-    * Wide width (breaks out of content area to full width of page container)
+    * Default width (width of content area)
+    * Full width (breaks out of content area to full width of page container)
     * Align center (width of container or image with nothing on either side)
     * Align left (aligns to the left with wrap of text container directly below it)
     * Align right (aligns to the right with wrap of text container directly below it)
@@ -71,14 +71,23 @@ This will reference a document that has been uploaded as a Drupal entity. In gen
 
 ## Columns equal
 Equal means equal width and height with a gutter between each column by default.
-  * options:
-    * normal
-    * card deck (smaller gutter with borders added to columns)
-    * card group (no gutter with borders added to columns)
-    * background (?)
-    * width: full, wide, normal (full would extend to display edges, wide would go just beyond the content width)
-  * fields:
-    * Can add up to 4 of the following:
+  * Spacing:
+    * card-deck|Space columns
+    * card-group|No space columns
+  * Width:
+    * Default width
+    * Full width
+  * border:
+    * none
+    * dark
+    * light
+    * group
+  * background
+    * none
+    * dark
+    * light
+    * group
+  * Buttons to add the following:
       * Text
       * Quote
       * Image
