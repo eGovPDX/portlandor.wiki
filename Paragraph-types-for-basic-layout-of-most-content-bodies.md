@@ -2,7 +2,7 @@
   * options:
     * background (?)
   * editor options:
-    * Paragraph format (Paragraph, Heading 1 through 6)
+    * Paragraph format (Paragraph, Heading 2 through 6 — Heading 1 is the page title)
     * Bold
     * Italics
     * Unordered list
