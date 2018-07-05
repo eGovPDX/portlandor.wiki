@@ -56,3 +56,11 @@ In addition, the following two settings retrieve their values from the $secrets 
 **/web/private/simplesamlphp/config/authsources.php**
 
 No customizations have currently been made to this file. Even though it uses all default values, it must be included, or the app will break. Further configuration may be necessary here.
+
+**App Configuration**
+
+The app has not yet been configured to work with ADFS.
+
+### simplesamlphp_auth Module
+
+The module is configurable through the Drupal 8 admin UI. No configuration has been done yet here.
