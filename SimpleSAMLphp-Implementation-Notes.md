@@ -2,6 +2,8 @@
 
 **NOTE: As of 7/5/2018, this has not been merged into master and exists only in branch POWR-238b for proof of concept purposes. http://powr-238c-portlandor.pantheonsite.io/simplesaml**
 
+The SimpleSAMLphp admin password is stored as a Terminus secret and may be retrieved using the Terminus Secrets plugin. Use the command "terminus secrets:show portlandor.powr-238c simplesaml_adminpassword". The Terminus Secrets plugin must be installed locally
+
 ## Installation
 
 There are two components in this implementation, the SimpleSAMLphp application and the simplesamlphp_auth module for D8.
