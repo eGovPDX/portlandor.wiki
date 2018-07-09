@@ -1,6 +1,6 @@
 # Implementation Notes
 
-**NOTE: As of 7/5/2018, this has not been merged into master and exists only in branch POWR-238b for proof of concept purposes.**
+**NOTE: As of 7/5/2018, this has not been merged into master and exists only in branch POWR-238b for proof of concept purposes. http://powr-238c-portlandor.pantheonsite.io/**
 
 ## Installation
 
