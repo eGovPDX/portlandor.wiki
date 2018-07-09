@@ -18,7 +18,9 @@ The simplesamlphp_auth module is installed using Composer. NOTE: the module is n
 
 ### SimpleSAMLphp
 
-The SimpleSAMLphp config files are located at /web/private/simplesamlphp/config. There are two files located here: config.php and authsources.php.
+The SimpleSAMLphp config files are located at /web/private/simplesamlphp/config, not directly in /vendor/simplesaml/simplesaml. A post-install script in composer.json is used to create a symlink to the private config file directory.
+
+There are two configuration files in use: config.php and authsources.php.
 
 **/web/private/simplesamlphp/config/config.php**
 
