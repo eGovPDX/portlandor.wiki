@@ -18,3 +18,9 @@ There is a separate build process that is run in local development environments,
 
 #### Troubleshooting
 
+**ERROR (Windows): "The term 'gulp' is not recognized as the name of a cmdlet, function, script file, or operable program..."**
+This indicates one of two potential problems:
+1. Node.js was not added to the Windows Path. See: https://stackoverflow.com/questions/8768549/node-js-doesnt-recognize-system-path#8768567
+1. There is a conflict between your normal and _adm profiles on your Windows workstation relating to where gulp.js files were installed. Even if you installed gulp while running PowerShell as administrator, you may need to launch a new PowerShell window without administrator rights to get gulp to run.
+
+
