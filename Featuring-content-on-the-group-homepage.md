@@ -23,6 +23,16 @@ Every bureau/office, program or project has 3 basic elements to start: title, su
 - Latest featured news (new paragraph type that shows the last 5 news items and links to "More news from [group shortname])
 - Latest featured events (new paragraph type that shows the next 5 events and links to "More events from [group shortname])
 
+## New fields needed on group types
+
+- Featured image
+- Slices (paragraphs field similar to that on guides, news, events, etc.
+
+## New fields needed on content types
+- Feature this content (checkbox - condition for following fields)
+-- Featured image (should probably pull from image media library)
+-- Featured daterange (defaults to start now() and a default enddate of 30 days from now())
+
 ## Notes
 
 These should be broken down into multiple stories—at least one per new paragraph type, the a story to implement the overall paragraph field that needs to be added to all group types.
