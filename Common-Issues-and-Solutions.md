@@ -36,6 +36,15 @@ The website encountered an unexpected error. Please try again later.
 
 **Solution:** Most of the time, you only need to rebuild the app server and leave the other 7 services alone. Run `lando rebuild -s appserver`.
 
+## Lando requires 'winpty' prefix within Git Bash on Windows
+
+Instead of manually prefixing `lando` commands with `winpty`, you can use an alias to automatically do it for you:
+
+1. Create a file named .bashrc in your home directory (i.e. c:\Users\<username>)
+1. Edit the file and add this line: `alias lando="winpty lando"`
+
+Now whenever you type lando it will automagically actually run `winpty lando`.
+
 ## (HTTP code 500) server error - container is not connected to the network lando_bridge_network
 
 **Issue:** When starting Lando you get an error like:
