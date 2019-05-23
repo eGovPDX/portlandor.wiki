@@ -16,7 +16,7 @@ As a client to GitHub and Pantheon, your `git` and `terminus` commands running o
 
 `terminus` is the CLI tool that can perform all the functions in Pantheon web UI. A **machine token** must be generated on Pantheon and configured on CircleCI, where the token and associated email address is securely set in "Build Settings -> Environment Variables" for PortlandOR in CircleCI settings page.
 
-To push to the Git repo on Pantheon, CircleCI needs a **SSH private key** whose public key is configured in your Pantheon account. This private key is set in "Permissions -> SSH Permissions".
+To push to the Git repo on Pantheon, CircleCI needs a **SSH private key** [whose public key is configured in your Pantheon account](https://pantheon.io/docs/ssh-keys/). This private key is set in "Permissions -> SSH Permissions". Use `ssh-keygen -m pem` to generate the key. (You may want to change the destination so that it doesn't overwrite your personal key in your home directory.)
 
 These secrets are obfuscated in the UI once provisioned. But please note anyone in your GitHub organization can delete or update them in project settings.
 
