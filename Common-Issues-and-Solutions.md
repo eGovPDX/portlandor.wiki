@@ -1,3 +1,12 @@
+## (_Windows Only_) Install City certificates for Git Bash commands ##
+
+**Issue:** When running some commands such as `git clone` or `curl` you receive an error like "SSL certificate problem: unable to get local issuer certificate"
+
+**Solution:** Run the following command from an administrator Git Bash prompt in your "portlandor" directory:
+
+`cat cop_ca.pem >> /mingw64/ssl/certs/ca-bundle.crt`
+
+
 ## (_Windows Only_) Docker cannot access disk after password change ##
 
 **Issue:** After your Windows password is changed, Docker cannot access any files. In the worst case, Docker may repeatedly try to access the disk with the old password and cause your account to be locked due to too many failed login attempt.
