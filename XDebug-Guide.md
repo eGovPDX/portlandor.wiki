@@ -4,7 +4,7 @@ XDebug allows you to debug PHP inside your IDE. Most developers working on Portl
 
 1. Create a file `xdebug.ini` under your app root folder (`portlandor`). Copy the following lines and save the file:
 ```ini
-xdebug.remote_host = 10.0.75.1
+xdebug.remote_host = ${LANDO_HOST_IP}
 xdebug.idekey = vscode-xdebug
 xdebug.remote_enable=1
 xdebug.remote_port=9000
