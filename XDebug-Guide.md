@@ -22,7 +22,7 @@ services:
 
 ## Prepare Visual Studio Code ## 
 1. Install the extension "PHP Debug".
-2. Follow menu "Debug -> Open Configurations" to open the launch.json file. In the `Listen for XDebug` section, add "pathMappings" to map `/app/` (the source code folder in Lando app server) to your local APP root folder. "log" is optional. When it's set to true, you can see the debug logs for XDebug in VS Code.
+2. Follow menu "Run -> Add Configuration" to open the launch.json file. In the `Listen for XDebug` section, add "pathMappings" to map `/app/` (the source code folder in Lando app server) to your local APP root folder. "log" is optional. When it's set to true, you can see the debug logs for XDebug in VS Code.
 ```json
         {
             "name": "Listen for XDebug",
