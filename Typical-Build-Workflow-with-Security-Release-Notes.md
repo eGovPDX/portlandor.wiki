@@ -10,9 +10,9 @@ Any change to a site hosted with our standard workflow should follow the steps b
 
 1. If this is a module or theme update (including security updates) add the follow steps:
 
-  a. `lando composer update` will update all dependencies, but generally, we want to only update the packages affected by a security update. `lando update drupal/core --with-dependencies` would update just core and any dependencies for example.
+  1. `lando composer update` will update all dependencies, but generally, we want to only update the packages affected by a security update. `lando update drupal/core --with-dependencies` would update just core and any dependencies for example.
 
-  a. `lando drush updb` to update the database with any changes from the composer update.
+  1. `lando drush updb` to update the database with any changes from the composer update.
 
 1. If this change includes configuration changes, do them at this step.
 
