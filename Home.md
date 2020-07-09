@@ -1,7 +1,10 @@
 Welcome to the portlandor wiki!
 
-[CircleCI Guide](/eGovPDX/portlandor/wiki/CircleCI-Guide)
+[Typical Build Worfklow with Security Update Notes](/eGovPDX/portlandor/wiki/Typical-Build-Workflow-with-Security-Release-Notes)
 
 [Common Issues and Solutions](/eGovPDX/portlandor/wiki/Common-Issues-and-Solutions)
 
+[CircleCI Guide](/eGovPDX/portlandor/wiki/CircleCI-Guide)
+
 [XDebug Guide](/eGovPDX/portlandor/wiki/XDebug-Guide)
+
