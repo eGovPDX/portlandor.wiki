@@ -14,7 +14,9 @@ Any change to a site hosted with our standard workflow should follow the steps b
 
    1. `lando drush updb` to update the database with any changes from the composer update.
 
-1. If this change includes configuration changes, do them at this step.
+1. If this change includes configuration or code changes, do them at this step.
+
+   1. If your change includes a scss or javascript code change, ensure that you are watching the changes (either `lando yarn watch` or `lando yarn start`) or have run `lando run build` to build the css and javascript assets for preview locally.
 
 1. `lando drush cex` to ensure you have any config changes—including changes caused by updates.
 
