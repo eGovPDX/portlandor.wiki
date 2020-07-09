@@ -1,0 +1,35 @@
+Any change to a site hosted with our standard workflow should follow the steps below. Note that the `composer update` and `drush updb` related steps below are only required when applying an update—which includes security updates.
+
+1. In your local environment, `git checkout master` and `git pull` to make sure you local is up to date.
+
+1. Run `lando latest` to get the lastest dev database backup.
+
+1. Create a feature branch with the ID of the related Jira ticket by running `git checkout -b powr-[ID]`.
+
+1. Run `lando refresh` to ensure all changes in the codebase apply.
+
+1. If this is a module or theme update (including security updates) add the follow steps:
+
+  a. `lando composer update` will update all dependencies, but generally, we want to only update the packages affected by a security update. `lando update drupal/core --with-dependencies` would update just core and any dependencies for example.
+
+  a. `lando drush updb` to update the database with any changes from the composer update.
+
+1. If this change includes configuration changes, do them at this step.
+
+1. `lando drush cex` to ensure you have any config changes—including changes caused by updates.
+
+1. `git add -A` to add the files to git, and `git commit -m "POWR-[ID] concise change description"`.
+
+1. `git fetch` to get any changes since you started. `git merge origin/master` to ensure these changes are applied to your branch. Resolve any merge conflicts.
+
+1. `git push -u origin powr-[ID]` to push to GitHub and set it as the remote.
+
+1. From https://github.com/eGovPDX/portlandor/pulls, open the pull request and request reviewers. This will trigger a build to a multidev site and run automated behat tests.
+
+1. When build has passed (green), you should manually confirm your changes on the multidev environment and write up any QA tests that should be performed by the QA team.
+
+1. When QA has passed, and there is at least one team member approval on the pull request, the *build lead* can merge the PR. This will build to the Dev environment.
+
+1. The *build lead* may choose to allow several changes to merge to our dev instance before deploying to test. When ready for a build to test and then live, open the _Test_ environment within the Pantheon dashboard, from the _Deploys_ tab, add a deployment note (usually the PR commit message), and trigger build to copy up code from Dev and a database down from Prod. Update database and cache clear will run from a Quicksilver script so these should be left unchecked.
+
+1. Repeat deploy steps to the live instance. Because we do not have automated tests on live, it is recommended that the *build lead* review the changes in the build and manually spot check that the related pages still perform as expected. Double checking the status report and configuration synchronization pages are recommended.
