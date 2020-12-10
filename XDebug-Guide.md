@@ -38,5 +38,5 @@ services:
         }
 ```
 3. Follow menu "Debug -> Start Debugging" or press `F5`, the XDebug server will start listening for incoming connections.
-4. Click at the start of a line in `index.php` to set a breakpoint.
+4. Click at the start of a line in `index.php` to set a breakpoint. Or use `xdebug_break();` to trigger a breakpoint in the code.
 5. Load any page on your Lando site and verify execution stops at the breakpoint.
