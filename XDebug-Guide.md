@@ -1,34 +1,36 @@
-XDebug allows you to debug PHP inside your IDE. Most developers working on PortlandOR is using Visual Studio Code as the IDE. Setup is required in both the Lando environment and the IDE. Running XDebug will slow down your app server. As a result, it's recommended that you only enabled XDebug for debugging sessions.
+XDebug allows you to debug PHP inside your IDE. Most developers working on PortlandOR are using Visual Studio Code as the IDE. Setup is required in both the Lando environment and the IDE. Running XDebug will slow down your app server. As a result, it's recommended that you only enable XDebug for debugging sessions.
 
 ## Prepare Lando environment ## 
 
 1. Create a file `xdebug.ini` under your app root folder (`portlandor`). Copy the following lines and save the file:
 ```ini
-xdebug.remote_host = ${LANDO_HOST_IP}
+xdebug.mode = debug
+xdebug.client_host = ${LANDO_HOST_IP}
 xdebug.idekey = vscode-xdebug
-xdebug.remote_enable=1
-xdebug.remote_port=9000
-xdebug.remote_autostart=1
+xdebug.remote_port = 9003
+xdebug.start_with_request = trigger
+xdebug.max_nesting_level = 256
+xdebug.log = /tmp/xdebug.log
 ``` 
-2. In `.lando.yml`, add two lines to include the `xdebug.ini` file created in Step 1. Here is the end result.
+2. `.lando.yml` needs the following lines to include the `xdebug.ini` file created in Step 1. (This should already be done for you when you checkout the code from GitHub.)
 ```yaml
 services:
   appserver:
-    xdebug: true
+    xdebug: false
     config:
-      conf: xdebug.ini
+      php: xdebug.ini
 ```
-3. Only rebuild the app server in your Lando environment: `lando rebuild -s appserver -y`
+3. Rebuild the app server in your Lando environment: `lando rebuild -y -s appserver`
 
 ## Prepare Visual Studio Code ## 
 1. Install the extension "PHP Debug".
-2. Follow menu "Run -> Add Configuration" to open the launch.json file. In the `Listen for XDebug` section, add "pathMappings" to map `/app/` (the source code folder in Lando app server) to your local APP root folder. "log" is optional. When it's set to true, you can see the debug logs for XDebug in VS Code.
+2. Follow menu "Run -> Add Configuration" to open the launch.json file. Change the `Listen for XDebug` section to the following: ("log" is optional. When it's set to true, you can see the debug logs for XDebug in VS Code.)
 ```json
         {
             "name": "Listen for XDebug",
             "type": "php",
             "request": "launch",
-            "port": 9000,
+            "port": 9003,
             "log": true,
             "pathMappings": {
                 "/app/": "${workspaceFolder}/",
@@ -38,5 +40,3 @@ services:
 3. Follow menu "Debug -> Start Debugging" or press `F5`, the XDebug server will start listening for incoming connections.
 4. Click at the start of a line in `index.php` to set a breakpoint.
 5. Load any page on your Lando site and verify execution stops at the breakpoint.
-
-In one occasion, the breakpoint was not hit until VS Code is updated to the latest (v1.23.1 at the time of writing). If your breakpoint is not hit, try to update VS Code.
