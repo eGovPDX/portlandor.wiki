@@ -10,7 +10,7 @@ xdebug.idekey = vscode-xdebug
 xdebug.remote_port = 9003
 xdebug.start_with_request = trigger
 xdebug.max_nesting_level = 256
-xdebug.log = /tmp/xdebug.log
+;xdebug.log = /tmp/xdebug.log
 ``` 
 2. `.lando.yml` needs the following lines to include the `xdebug.ini` file created in Step 1. (This should already be done for you when you checkout the code from GitHub.)
 ```yaml
@@ -31,7 +31,7 @@ services:
             "type": "php",
             "request": "launch",
             "port": 9003,
-            "log": true,
+            "log": false,
             "pathMappings": {
                 "/app/": "${workspaceFolder}/",
             }
