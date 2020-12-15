@@ -7,7 +7,7 @@ XDebug allows you to debug PHP inside your IDE. Most developers working on Portl
 xdebug.mode = debug
 xdebug.client_host = ${LANDO_HOST_IP}
 xdebug.idekey = vscode-xdebug
-xdebug.remote_port = 9003
+xdebug.client_port = 9003
 xdebug.start_with_request = trigger
 xdebug.max_nesting_level = 256
 ;xdebug.log = /tmp/xdebug.log
