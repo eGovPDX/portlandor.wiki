@@ -2,6 +2,8 @@ XDebug allows you to debug PHP inside your IDE. Most developers working on Portl
 
 ## Prepare Lando environment ## 
 
+_Note: This section is included here for completeness, although this should already be included in the code checked out from GitHub._
+
 1. Create a file `xdebug.ini` under your app root folder (`portlandor`). Copy the following lines and save the file:
 ```ini
 xdebug.mode = debug
@@ -12,7 +14,7 @@ xdebug.start_with_request = trigger
 xdebug.max_nesting_level = 256
 ;xdebug.log = /tmp/xdebug.log
 ``` 
-2. `.lando.yml` needs the following lines to include the `xdebug.ini` file created in Step 1. (This should already be done for you when you checkout the code from GitHub.)
+2. `.lando.yml` needs the following lines to include the `xdebug.ini` file created in Step 1.
 ```yaml
 services:
   appserver:
