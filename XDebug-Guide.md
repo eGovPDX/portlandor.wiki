@@ -19,6 +19,9 @@ services:
     xdebug: false
     config:
       php: xdebug.ini
+    overrides:
+      environment:
+        XDEBUG_MODE:
 ```
 3. Rebuild the app server in your Lando environment: `lando rebuild -y -s appserver`
 
