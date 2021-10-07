@@ -8,3 +8,4 @@ Welcome to the portlandor wiki!
 
 [XDebug Guide](/eGovPDX/portlandor/wiki/XDebug-Guide)
 
+[Portland.gov Recipes](/eGovPDX/portlandor/wiki/Portland.gov-Recipes)
