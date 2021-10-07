@@ -4,9 +4,7 @@ Sometimes code gets developed to fulfill a specific need or function but never g
 
 This code snippet was originally used as a custom Geocoder provider as part of the obsolete portland_address_complete module. It has been replaced by the free online ArcGIS Geocoder provider, but the code may be useful as an example how to interact with the Portland Maps API. The full module code can be found in older revisions of this repo prior to branch powr-3819. An example of geocoding and reverse geocoding in the javascript layer can be found in the portland_location_picker module.
 
-`    /**
-     * {@inheritDoc}
-     */
+`
     public function geocode($address)
     {
         if (filter_var($address, FILTER_VALIDATE_IP)) {
@@ -76,5 +74,4 @@ This code snippet was originally used as a custom Geocoder provider as part of t
 
         return $json;
     }
-
 `
