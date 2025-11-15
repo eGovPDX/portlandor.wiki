@@ -24,7 +24,18 @@ services:
     overrides:
       environment:
         XDEBUG_MODE:
+        XDEBUG_CONFIG:
 ```
+You might also need to add this to your `.lando.local.yml`
+```yaml
+services: 
+  appserver: 
+    overrides: 
+      environment: 
+        XDEBUG_CONFIG: client_host=IP_ADDRESS
+```
+Where `IP_ADDRESS` is the address obtained from running `hostname -I` in your WSL terminal.
+
 3. Rebuild the app server in your Lando environment: `lando rebuild -y -s appserver`
 
 ## Prepare Visual Studio Code ## 
@@ -44,4 +55,7 @@ services:
 ```
 3. Follow menu "Debug -> Start Debugging" or press `F5`, the XDebug server will start listening for incoming connections.
 4. Click at the start of a line in `index.php` to set a breakpoint. Or use `xdebug_break();` to trigger a breakpoint in the code.
+5. Use a [browser extension](https://xdebug.org/docs/step_debug#browser-extensions) or the `XDEBUG_SESSION_START=session_name` query parameter to set the xdebug trigger to enable debugging.
 5. Load any page on your Lando site and verify execution stops at the breakpoint.
+
+For additional info on configuring Xdebug in Lando, see [Xdebug Example Configuration for Lando](https://github.com/AaronFeledy/lando-examples/blob/master/xdebug/README.md)
