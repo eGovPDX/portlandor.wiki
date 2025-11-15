@@ -26,7 +26,7 @@ services:
         XDEBUG_MODE:
         XDEBUG_CONFIG:
 ```
-You might also need to add this to your `.lando.local.yml`
+If using WSL, you might also need to add this to your `.lando.local.yml`
 ```yaml
 services: 
   appserver: 
